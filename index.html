@@ -3,52 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerador de Senhas</title>
+    <title>Gerador de Senhas Minecraft</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="card">
-            <div class="header">
-                <img src="https://www.stickpng.com/assets/images/580b57fcd9996e24bc43c2f1.png" 
-                     alt="Espada de Diamante" class="espada">
-                <h1>Gerador de Senhas</h1>
-                <p>Gere senhas fortes com estilo Minecraft!</p>
-            </div>
 
-            <div class="senha-container">
-                <input type="text" id="campo-senha" readonly placeholder="Sua senha aparecerá aqui">
-                <button id="copiar" class="btn-copiar">📋 Copiar</button>
-            </div>
-
-            <div class="opcoes">
-                <div class="controle-tamanho">
-                    <label>Número de caracteres</label>
-                    <div class="botoes-tamanho">
-                        <button id="diminuir">-</button>
-                        <span id="tamanho">16</span>
-                        <button id="aumentar">+</button>
-                    </div>
-                </div>
-
-                <div class="checkboxes">
-                    <label><input type="checkbox" id="maiusculo" checked> Maiúsculas</label>
-                    <label><input type="checkbox" id="minusculo" checked> Minúsculas</label>
-                    <label><input type="checkbox" id="numero" checked> Números</label>
-                    <label><input type="checkbox" id="simbolo"> Símbolos</label>
-                </div>
-
-                <div class="forca-container">
-                    <label>Força da senha</label>
-                    <div class="barra-forca">
-                        <div id="forca-barra" class="forca"></div>
-                    </div>
-                </div>
-            </div>
-
-            <button id="gerar" class="btn-gerar">⚔️ Gerar Nova Senha</button>
-        </div>
+    <div class="minecraft-scenery">
+        <div class="cloud cloud-slow"></div>
+        <div class="cloud cloud-fast"></div>
+        <div class="ender-dragon">🐉</div>
     </div>
+
+    <main class="app-container">
+        <section class="portal-card">
+            
+            <header class="portal-header">
+                <div class="floating-sword">⚔️</div>
+                <h1>GERADOR DE SENHAS</h1>
+                <p class="subtitle">Proteja seu inventário digital!</p>
+            </header>
+
+            <div class="display-section">
+                <input type="text" id="campo-senha" readonly placeholder="Clique em gerar...">
+                <button id="copiar" class="btn-action" title="Copiar Senha">📋 Copiar</button>
+            </div>
+
+            <div class="config-box">
+                
+                <div class="control-row">
+                    <label class="label-title">Tamanho da Senha</label>
+                    <div class="counter-wrapper">
+                        <button id="diminuir" class="btn-block redstone">-</button>
+                        <span id="tamanho" class="display-number">16</span>
+                        <button id="aumentar" class="btn-block lapis">+</button>
+                    </div>
+                </div>
+
+                <div class="checkbox-grid">
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="maiusculo" checked>
+                        <span class="checkmark"></span> A-Z (Maiúsculas)
+                    </label>
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="minusculo" checked>
+                        <span class="checkmark"></span> a-z (Minúsculas)
+                    </label>
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="numero" checked>
+                        <span class="checkmark"></span> 0-9 (Números)
+                    </label>
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="simbolo">
+                        <span class="checkmark"></span> !@# (Símbolos)
+                    </label>
+                </div>
+
+                <hr class="separator">
+
+                <div class="status-section">
+                    <div class="status-header">
+                        <span class="label-title">Segurança:</span>
+                        <span id="forca-texto" class="status-tag">Média</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="forca-barra" class="progress-bar"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button id="gerar" class="btn-trigger">
+                <span>[COMMAND_BLOCK] GERAR SENHA</span>
+            </button>
+
+        </section>
+    </main>
 
     <script src="main.js"></script>
 </body>

@@ -1,194 +1,275 @@
-/* ==========================================
-   1. CURSOR ESTILO MINECRAFT (SEM ERROS)
-========================================== */
-html, body {
-    /* Define a imagem em tamanho real de 32px e o ponto de clique na ponta (0 0) */
-    cursor: url('https://img.icons8.com/color/32/minecraft-diamond-sword.png') 0 0, auto;
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --bg-portal: rgba(20, 10, 35, 0.95);
+    --border-dark: #120224;
+    --border-light: #3a1d5d;
+    --neon-purple: #9a33ff;
+    --text-yellow: #ffff55;
+    --text-gray: #aaaaaa;
+    
+    /* Cores de Força */
+    --low-power: #ff5555;
+    --mid-power: #ffaa00;
+    --high-power: #55ff55;
 }
 
-/* Força o cursor a continuar sendo a espada ao passar por botões, inputs e textos */
-button, 
-input, 
-label, 
-span,
-#campo-senha,
-.btn-copiar,
-.btn-gerar,
-.botoes-tamanho button {
-    cursor: url('https://img.icons8.com/color/32/minecraft-diamond-sword.png') 0 0, pointer !important;
-}
-
-/* ==========================================
-   2. ESTRUTURA GLOBAL E FUNDO RGB ANIMADO
-========================================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Press Start 2P', monospace;
+    image-rendering: pixelated;
+    /* Cursor Customizado: Picareta de Diamante */
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M24 2l6 6-4 4-2-2-12 12-4-4 12-12-2-2z' fill='%2355FFFF'/%3E%3Cpath d='M2 30l4-4 18-18-4-4-18 18z' fill='%238B5A2B'/%3E%3Cpath d='M26 4l2 2-2 2-2-2z' fill='%23FFFFFF'/%3E%3C/svg%3E"), auto;
 }
 
 body {
-    animation: fundoRGB 12s linear infinite;
-    color: #fff;
+    background-color: #4a73a8;
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    user-select: none;
 }
 
-/* Transição suave de cores RGB escuras para manter o contraste do texto */
-@keyframes fundoRGB {
-    0%   { background-color: #2b0c0c; } /* Vermelho */
-    20%  { background-color: #2b1e0c; } /* Laranja/Amarelo */
-    40%  { background-color: #0c2b0c; } /* Verde */
-    60%  { background-color: #0c2b2b; } /* Ciano */
-    80%  { background-color: #0c0c2b; } /* Azul */
-    100% { background-color: #2b0c0c; } /* Volta ao Vermelho */
+/* --- CENÁRIO DE FUNDO ANIMADO --- */
+.minecraft-scenery {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, #4a73a8 0%, #6fa1e0 65%, #578841 65%, #436e2f 100%);
+    z-index: -2;
 }
 
-/* ==========================================
-   3. VISUAL DO INTERFACE (ESTILO MINECRAFT)
-========================================== */
-.container {
+.cloud {
+    position: absolute;
+    background: #ffffff;
+    box-shadow: 6px 6px 0 #e0e0e0;
+    height: 40px;
+    border-radius: 0;
+}
+.cloud-slow { width: 160px; top: 12%; animation: floatCloud 40s linear infinite; }
+.cloud-fast { width: 220px; top: 25%; animation: floatCloud 25s linear infinite; animation-delay: -10s; }
+
+@keyframes floatCloud {
+    from { left: -250px; }
+    to { left: 100%; }
+}
+
+.ender-dragon {
+    position: absolute;
+    font-size: 45px;
+    top: 18%;
+    z-index: -1;
+    transform: scaleX(-1);
+    animation: dragonFly 22s linear infinite;
+}
+
+@keyframes dragonFly {
+    0% { left: -100px; transform: scaleX(-1) translateY(0); }
+    50% { transform: scaleX(-1) translateY(-25px); }
+    100% { left: 100%; transform: scaleX(-1) translateY(0); }
+}
+
+/* --- ESTRUTURA DO CARD (INTERFACE DO MENU) --- */
+.app-container {
     width: 100%;
-    max-width: 450px;
-    padding: 20px;
+    max-width: 480px;
+    padding: 16px;
 }
 
-.card {
-    background-color: #2c2c2c;
-    border: 4px solid #4a4a4a;
-    padding: 25px;
-    border-radius: 4px;
-    box-shadow: 0 8px 0 #000;
+.portal-card {
+    background: var(--bg-portal);
+    border: 5px solid var(--border-dark);
+    outline: 5px solid var(--border-light);
+    box-shadow: 0 0 30px rgba(154, 51, 255, 0.4);
+    padding: 30px 24px;
     text-align: center;
 }
 
-.header .espada {
-    width: 60px;
-    margin-bottom: 10px;
+.portal-header h1 {
+    font-size: 16px;
+    color: var(--text-yellow);
+    text-shadow: 3px 3px 0 #555500;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
 }
 
-.header h1 {
-    font-size: 24px;
-    color: #55ff55;
-    text-shadow: 2px 2px #00aa00;
-    margin-bottom: 5px;
+.subtitle {
+    font-size: 8px;
+    color: var(--text-gray);
+    margin-bottom: 28px;
 }
 
-.header p {
-    font-size: 14px;
-    color: #aaa;
-    margin-bottom: 20px;
+.floating-sword {
+    font-size: 40px;
+    margin-bottom: 12px;
+    display: inline-block;
+    animation: floatSword 2s ease-in-out infinite;
 }
 
-.senha-container {
+@keyframes floatSword {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(8deg); }
+}
+
+/* --- SEÇÃO DE DISPLAY --- */
+.display-section {
     display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 24px;
 }
 
 #campo-senha {
     flex: 1;
-    padding: 12px;
-    background-color: #111;
-    border: 2px solid #555;
-    color: #fff;
-    font-size: 16px;
+    background: #000000;
+    border: 4px solid #555555;
+    color: var(--high-power);
+    padding: 14px;
+    font-size: 11px;
     text-align: center;
-    border-radius: 4px;
+    outline: none;
+    letter-spacing: 1px;
 }
 
-.btn-copiar {
-    background-color: #ffaa00;
-    border: none;
-    padding: 0 15px;
-    color: #fff;
-    font-weight: bold;
-    border-bottom: 4px solid #aa7700;
-    border-radius: 4px;
+.btn-action {
+    background: #5a5a5a;
+    border: 4px solid #3a3a3a;
+    box-shadow: inset -3px -3px 0 #222;
+    color: #ffffff;
+    padding: 0 16px;
+    font-size: 9px;
+    transition: background 0.1s;
+}
+.btn-action:active {
+    box-shadow: inset 3px 3px 0 #000;
+    background: #444;
 }
 
-.btn-copiar:active {
-    border-bottom: 2px solid #aa7700;
-    transform: translateY(2px);
-}
-
-.opcoes {
+/* --- CAIXA DE CONFIGURAÇÕES --- */
+.config-box {
+    background: rgba(0, 0, 0, 0.4);
+    border: 4px solid #111111;
+    padding: 16px;
+    margin-bottom: 24px;
     text-align: left;
-    background-color: #222;
-    padding: 15px;
-    border: 2px solid #444;
-    margin-bottom: 20px;
-    border-radius: 4px;
 }
 
-.controle-tamanho {
+.label-title {
+    font-size: 9px;
+    color: var(--mid-power);
+    text-transform: uppercase;
+}
+
+.control-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 }
 
-.botoes-tamanho {
+.counter-wrapper {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
-.botoes-tamanho button {
-    background-color: #555;
+.btn-block {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #000;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+}
+.btn-block.redstone { background: #ff2222; box-shadow: inset -3px -3px 0 #990000; }
+.btn-block.lapis { background: #2222ff; box-shadow: inset -3px -3px 0 #000099; }
+.btn-block:active { transform: scale(0.92); }
+
+.display-number {
+    font-size: 12px;
+    color: #ffffff;
+    min-width: 24px;
+    text-align: center;
+}
+
+/* Grid de Checkboxes Alinhados */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.custom-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 8px;
+    color: #dddddd;
+    position: relative;
+}
+
+.custom-checkbox input {
+    display: none; /* Esconde o nativo */
+}
+
+.checkmark {
+    width: 16px;
+    height: 16px;
+    background: #222;
+    border: 2px solid #555;
+    display: inline-block;
+}
+
+.custom-checkbox input:checked + .checkmark {
+    background: var(--high-power);
+    border-color: #00aa00;
+    box-shadow: inset -2px -2px 0 #007700;
+}
+
+.separator {
     border: none;
-    color: white;
-    width: 30px;
-    height: 30px;
-    font-size: 18px;
-    border-bottom: 3px solid #333;
+    border-top: 4px solid #222;
+    margin: 16px 0;
 }
 
-.checkboxes label {
-    display: block;
+/* --- BARRA DE STATUS / PROGRESSO --- */
+.status-header {
+    display: flex;
+    justify-content: space-between;
     margin-bottom: 8px;
 }
 
-.forca-container {
-    margin-top: 15px;
+.status-tag {
+    font-size: 8px;
+    font-weight: bold;
 }
 
-.barra-forca {
-    background-color: #111;
-    height: 12px;
-    border: 2px solid #444;
-    margin-top: 5px;
-    border-radius: 10px;
-    overflow: hidden;
+.progress-bar-container {
+    height: 14px;
+    background: #111;
+    border: 3px solid #444;
 }
 
-.forca {
+.progress-bar {
     height: 100%;
     width: 0%;
-    transition: width 0.3s ease, background-color 0.3s ease;
+    background: var(--low-power);
+    transition: width 0.4s ease, background 0.4s ease;
 }
 
-.fraca { background-color: #ff5555; }
-.media { background-color: #ffff55; }
-.forte { background-color: #55ff55; }
-
-.btn-gerar {
+/* --- BOTÃO DE INICIALIZAÇÃO (COMMAND BLOCK) --- */
+.btn-trigger {
     width: 100%;
-    background-color: #00aa00;
-    border: none;
-    padding: 15px;
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
-    border-bottom: 5px solid #005500;
-    border-radius: 4px;
+    background: #b47144;
+    border: 4px solid #fca96d;
+    outline: 4px solid #000000;
+    color: #ffffff;
+    padding: 16px;
+    font-size: 10px;
+    text-shadow: 2px 2px 0 #000;
+    position: relative;
 }
-
-.btn-gerar:active {
-    border-bottom: 2px solid #005500;
-    transform: translateY(3px);
-}
+.btn-trigger:hover { background: #c57d4f; }
+.btn-trigger:active { outline-color: #ffffff; top: 2px; }

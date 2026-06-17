@@ -1,100 +1,121 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const campoSenha = document.getElementById('campo-senha');
-    const btnCopiar = document.getElementById('copiar');
-    const btnDiminuir = document.getElementById('diminuir');
-    const btnAumentar = document.getElementById('aumentar');
-    const txtTamanho = document.getElementById('tamanho');
-    const btnGerar = document.getElementById('gerar');
-    
-    const chkMaiusculo = document.getElementById('maiusculo');
-    const chkMinusculo = document.getElementById('minusculo');
-    const chkNumero = document.getElementById('numero');
-    const chkSimbolo = document.getElementById('simbolo');
-    const barraForca = document.getElementById('forca-barra');
+// Dom Elements
+const campoSenha = document.getElementById('campo-senha');
+const btnCopiar = document.getElementById('copiar');
+const btnGerar = document.getElementById('gerar');
+const txtTamanho = document.getElementById('tamanho');
+const btnDiminuir = document.getElementById('diminuir');
+const btnAumentar = document.getElementById('aumentar');
 
-    let tamanhoSenha = 16;
+const checkboxes = {
+    maiusculo: document.getElementById('maiusculo'),
+    minusculo: document.getElementById('minusculo'),
+    numero: document.getElementById('numero'),
+    simbolo: document.getElementById('simbolo')
+};
 
-    // Controle do tamanho da senha
-    btnAumentar.addEventListener('click', () => {
-        if (tamanhoSenha < 32) {
-            tamanhoSenha++;
-            txtTamanho.textContent = tamanhoSenha;
-        }
-    });
+const barraForca = document.getElementById('forca-barra');
+const txtForca = document.getElementById('forca-texto');
 
-    btnDiminuir.addEventListener('click', () => {
-        if (tamanhoSenha > 6) {
-            tamanhoSenha--;
-            txtTamanho.textContent = tamanhoSenha;
-        }
-    });
+// Estado da Aplicação
+let config = {
+    tamanho: 16,
+    min: 6,
+    max: 30
+};
 
-    // Lógica de geração de senha
-    const letrasMaiusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    const letrasMinusculas = "abcdefghijklmnopqrstuvwxyz";
-    const numeros = "0123456789";
-    const simbolos = "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+const dicionario = {
+    maiusculo: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    minusculo: 'abcdefghijklmnopqrstuvwxyz',
+    numero: '0123456789',
+    simbolo: '!@#$%^&*()_+-=[]{}|;:,.<>?'
+};
 
-    function gerarSenha() {
-        let caracteresPermitidos = "";
-        if (chkMaiusculo.checked) caracteresPermitidos += letrasMaiusculas;
-        if (chkMinusculo.checked) caracteresPermitidos += letrasMinusculas;
-        if (chkNumero.checked) caracteresPermitidos += numeros;
-        if (chkSimbolo.checked) caracteresPermitidos += simbolos;
+// Listeners dos Controles
+btnAumentar.addEventListener('click', () => alterarTamanho(1));
+btnDiminuir.addEventListener('click', () => alterarTamanho(-1));
+btnGerar.addEventListener('click', geradorCore);
+btnCopiar.addEventListener('click', copiarParaTransferencia);
 
-        if (caracteresPermitidos === "") {
-            campoSenha.value = "Selecione uma opção!";
-            atualizarBarraForca(0);
-            return;
-        }
-
-        let senhaGerada = "";
-        for (let i = 0; i < tamanhoSenha; i++) {
-            const indexAleatorio = Math.floor(Math.random() * caracteresPermitidos.length);
-            senhaGerada += caracteresPermitidos[indexAleatorio];
-        }
-
-        campoSenha.value = senhaGerada;
-        calcularForca();
-    }
-
-    // Calcular a força da senha (Estilo Minecraft)
-    function calcularForca() {
-        let pontos = 0;
-        if (chkMaiusculo.checked) pontos++;
-        if (chkMinusculo.checked) pontos++;
-        if (chkNumero.checked) pontos++;
-        if (chkSimbolo.checked) pontos++;
-        
-        if (tamanhoSenha > 12) pontos++;
-
-        atualizarBarraForca(pontos);
-    }
-
-    function atualizarBarraForca(pontos) {
-        barraForca.className = "forca"; // Reseta classes
-        if (pontos <= 2) {
-            barraForca.classList.add('fraca'); // Vermelho (Madeira)
-            barraForca.style.width = "33%";
-        } else if (pontos <= 4) {
-            barraForca.classList.add('media'); // Amarelo (Ferro)
-            barraForca.style.width = "66%";
-        } else {
-            barraForca.classList.add('forte'); // Verde (Diamante)
-            barraForca.style.width = "100%";
-        }
-    }
-
-    // Copiar para a área de transferência
-    btnCopiar.addEventListener('click', () => {
-        if (campoSenha.value && campoSenha.value !== "Selecione uma opção!") {
-            navigator.clipboard.writeText(campoSenha.value);
-            alert("Senha copiada com sucesso! ⚔️");
-        }
-    });
-
-    btnGerar.addEventListener('click', gerarSenha);
-    
-    // Gerar uma senha inicial ao carregar a página
-    gerarSenha();
+// Vincula atualização em tempo real ao clicar nos filtros
+Object.values(checkboxes).forEach(box => {
+    box.addEventListener('change', geradorCore);
 });
+
+function alterarTamanho(valor) {
+    const novoTamanho = config.tamanho + valor;
+    if (novoTamanho >= config.min && novoTamanho <= config.max) {
+        config.tamanho = novoTamanho;
+        txtTamanho.innerText = config.tamanho;
+        geradorCore();
+    }
+}
+
+// Mecanismo principal de geração
+function geradorCore() {
+    let poolCaracteres = '';
+    
+    if (checkboxes.maiusculo.checked) poolCaracteres += dicionario.maiusculo;
+    if (checkboxes.minusculo.checked) poolCaracteres += dicionario.minusculo;
+    if (checkboxes.numero.checked) poolCaracteres += dicionario.numero;
+    if (checkboxes.simbolo.checked) poolCaracteres += dicionario.simbolo;
+
+    if (!poolCaracteres) {
+        campoSenha.value = '';
+        gerenciarBarraForca(0);
+        return;
+    }
+
+    let resultado = '';
+    for (let i = 0; i < config.tamanho; i++) {
+        const indexRand = Math.floor(Math.random() * poolCaracteres.length);
+        resultado += poolCaracteres[indexRand];
+    }
+
+    campoSenha.value = resultado;
+    avaliarSeguranca();
+}
+
+// Analisador de Complexidade
+function avaliarSeguranca() {
+    let ativos = Object.values(checkboxes).filter(cb => cb.checked).length;
+    let score = (config.tamanho * 2.5) + (ativos * 12);
+    gerenciarBarraForca(score);
+}
+
+function gerenciarBarraForca(score) {
+    if (score === 0) {
+        definirStatus('0%', '#aaa', 'Nula');
+    } else if (score < 35) {
+        definirStatus('30%', '#ff5555', 'Fraca (Madeira)');
+    } else if (score < 60) {
+        definirStatus('65%', '#ffaa00', 'Média (Ferro)');
+    } else {
+        definirStatus('100%', '#55ff55', 'Forte (Diamante!)');
+    }
+}
+
+function definirStatus(width, color, text) {
+    barraForca.style.width = width;
+    barraForca.style.background = color;
+    txtForca.innerText = text;
+    txtForca.style.color = color;
+}
+
+// Recurso de Cópia Organizado
+function copiarParaTransferencia() {
+    if (!campoSenha.value) return;
+    
+    navigator.clipboard.writeText(campoSenha.value).then(() => {
+        const labelOriginal = btnCopiar.innerText;
+        btnCopiar.innerText = '✔️ Salvo!';
+        btnCopiar.style.color = '#55ff55';
+        
+        setTimeout(() => {
+            btnCopiar.innerText = labelOriginal;
+            btnCopiar.style.color = '#ffffff';
+        }, 1200);
+    });
+}
+
+// Inicialização automática ao entrar
+geradorCore();
