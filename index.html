@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senhas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <img src="https://www.stickpng.com/assets/images/580b57fcd9996e24bc43c2f1.png" 
+                     alt="Espada de Diamante" class="espada">
+                <h1>Gerador de Senhas</h1>
+                <p>Gere senhas fortes com estilo Minecraft!</p>
+            </div>
+
+            <div class="senha-container">
+                <input type="text" id="campo-senha" readonly placeholder="Sua senha aparecerá aqui">
+                <button id="copiar" class="btn-copiar">📋 Copiar</button>
+            </div>
+
+            <div class="opcoes">
+                <div class="controle-tamanho">
+                    <label>Número de caracteres</label>
+                    <div class="botoes-tamanho">
+                        <button id="diminuir">-</button>
+                        <span id="tamanho">16</span>
+                        <button id="aumentar">+</button>
+                    </div>
+                </div>
+
+                <div class="checkboxes">
+                    <label><input type="checkbox" id="maiusculo" checked> Maiúsculas</label>
+                    <label><input type="checkbox" id="minusculo" checked> Minúsculas</label>
+                    <label><input type="checkbox" id="numero" checked> Números</label>
+                    <label><input type="checkbox" id="simbolo"> Símbolos</label>
+                </div>
+
+                <div class="forca-container">
+                    <label>Força da senha</label>
+                    <div class="barra-forca">
+                        <div id="forca-barra" class="forca"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="gerar" class="btn-gerar">⚔️ Gerar Nova Senha</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

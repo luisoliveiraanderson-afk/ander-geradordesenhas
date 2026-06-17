@@ -1,0 +1,194 @@
+/* ==========================================
+   1. CURSOR ESTILO MINECRAFT (SEM ERROS)
+========================================== */
+html, body {
+    /* Define a imagem em tamanho real de 32px e o ponto de clique na ponta (0 0) */
+    cursor: url('https://img.icons8.com/color/32/minecraft-diamond-sword.png') 0 0, auto;
+}
+
+/* Força o cursor a continuar sendo a espada ao passar por botões, inputs e textos */
+button, 
+input, 
+label, 
+span,
+#campo-senha,
+.btn-copiar,
+.btn-gerar,
+.botoes-tamanho button {
+    cursor: url('https://img.icons8.com/color/32/minecraft-diamond-sword.png') 0 0, pointer !important;
+}
+
+/* ==========================================
+   2. ESTRUTURA GLOBAL E FUNDO RGB ANIMADO
+========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    animation: fundoRGB 12s linear infinite;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Transição suave de cores RGB escuras para manter o contraste do texto */
+@keyframes fundoRGB {
+    0%   { background-color: #2b0c0c; } /* Vermelho */
+    20%  { background-color: #2b1e0c; } /* Laranja/Amarelo */
+    40%  { background-color: #0c2b0c; } /* Verde */
+    60%  { background-color: #0c2b2b; } /* Ciano */
+    80%  { background-color: #0c0c2b; } /* Azul */
+    100% { background-color: #2b0c0c; } /* Volta ao Vermelho */
+}
+
+/* ==========================================
+   3. VISUAL DO INTERFACE (ESTILO MINECRAFT)
+========================================== */
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.card {
+    background-color: #2c2c2c;
+    border: 4px solid #4a4a4a;
+    padding: 25px;
+    border-radius: 4px;
+    box-shadow: 0 8px 0 #000;
+    text-align: center;
+}
+
+.header .espada {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 24px;
+    color: #55ff55;
+    text-shadow: 2px 2px #00aa00;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.senha-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#campo-senha {
+    flex: 1;
+    padding: 12px;
+    background-color: #111;
+    border: 2px solid #555;
+    color: #fff;
+    font-size: 16px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.btn-copiar {
+    background-color: #ffaa00;
+    border: none;
+    padding: 0 15px;
+    color: #fff;
+    font-weight: bold;
+    border-bottom: 4px solid #aa7700;
+    border-radius: 4px;
+}
+
+.btn-copiar:active {
+    border-bottom: 2px solid #aa7700;
+    transform: translateY(2px);
+}
+
+.opcoes {
+    text-align: left;
+    background-color: #222;
+    padding: 15px;
+    border: 2px solid #444;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.controle-tamanho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.botoes-tamanho {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.botoes-tamanho button {
+    background-color: #555;
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    border-bottom: 3px solid #333;
+}
+
+.checkboxes label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.forca-container {
+    margin-top: 15px;
+}
+
+.barra-forca {
+    background-color: #111;
+    height: 12px;
+    border: 2px solid #444;
+    margin-top: 5px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.forca {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.fraca { background-color: #ff5555; }
+.media { background-color: #ffff55; }
+.forte { background-color: #55ff55; }
+
+.btn-gerar {
+    width: 100%;
+    background-color: #00aa00;
+    border: none;
+    padding: 15px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 5px solid #005500;
+    border-radius: 4px;
+}
+
+.btn-gerar:active {
+    border-bottom: 2px solid #005500;
+    transform: translateY(3px);
+}
